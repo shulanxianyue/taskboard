@@ -92,6 +92,9 @@ Invalid input is rejected with **422 Unprocessable Entity**.
 | Unknown fields (`id`, `owner`, …) | Rejected | 422 |
 | `task_id` (path) | Positive integer | 422 if not, 404 if unknown |
 
+## Filtering
+
+`GET /tasks?status=<todo|in_progress|done>` returns only tasks with that status. Any other value is rejected with 422.
 ## Pre-commit hook
 
 Run once :

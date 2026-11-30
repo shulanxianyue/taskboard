@@ -76,3 +76,20 @@ def test_delete_then_get_returns_404(client):
 
     assert client.delete("/tasks/1").status_code == 204
     assert client.get("/tasks/1").status_code == 404
+
+
+def test_filter_by_status_returns_only_matching_tasks(client):
+    client.post("/tasks", json={"title": "A"})
+    client.post("/tasks", json={"title": "B", "status": "done"})
+    client.post("/tasks", json={"title": "C", "status": "done"})
+
+    response = client.get("/tasks", params={"status": "done"})
+
+    assert response.status_code == 200
+    assert [task["title"] for task in response.json()] == ["B", "C"]
+
+
+def test_filter_with_invalid_status_is_rejected(client):
+    response = client.get("/tasks", params={"status": "banana"})
+
+    assert response.status_code == 422

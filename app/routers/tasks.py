@@ -2,7 +2,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Path
 
-from app.schemas import Task, TaskCreate, TaskUpdate
+from app.schemas import Status, Task, TaskCreate, TaskUpdate
 
 router = APIRouter(prefix="/tasks", tags=["tasks"])
 
@@ -37,8 +37,11 @@ def create_task(payload: TaskCreate) -> Task:
 
 
 @router.get("", response_model=list[Task])
-def list_tasks() -> list[Task]:
-    return list(_tasks.values())
+def list_tasks(status: Status | None = None) -> list[Task]:
+    tasks = list(_tasks.values())
+    if status is not None:
+        tasks = [task for task in tasks if task.status == status]
+    return tasks
 
 
 @router.get("/{task_id}", response_model=Task)
