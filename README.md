@@ -1,5 +1,7 @@
 # TaskBoard
 
+![CI](https://github.com/shulanxianyue/taskboard/actions/workflows/ci.yml/badge.svg)
+
 ## Purpose
 
 TaskBoard is a lightweight FastAPI application for managing tasks. It exposes REST endpoints for creating, listing, retrieving, updating, and deleting tasks, plus a health-check endpoint. Task data is currently stored in memory.
