@@ -1,0 +1,9 @@
+repos:
+  - repo: local
+    hooks:
+      - id: forbid-env-files
+        name: Refuse .env files
+        entry: "Commit refused: .env files must never be committed"
+        language: fail
+        files: '(^|/)\.env(\..+)?$'
+        exclude: '(^|/)\.env\.(example|sample|template)$'
