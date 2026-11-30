@@ -3,3 +3,5 @@ uvicorn[standard]
 pytest
 httpx
 pre-commit
+pytest-cov
+ruff
