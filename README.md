@@ -91,3 +91,7 @@ Invalid input is rejected with **422 Unprocessable Entity**.
 | `status` | One of `todo`, `in_progress`, `done`; default `todo`; never null | 422 |
 | Unknown fields (`id`, `owner`, …) | Rejected | 422 |
 | `task_id` (path) | Positive integer | 422 if not, 404 if unknown |
+
+## Filtering
+
+`GET /tasks?status=<todo|in_progress|done>` returns only tasks with that status. Any other value is rejected with 422.
