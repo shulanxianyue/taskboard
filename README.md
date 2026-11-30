@@ -95,3 +95,9 @@ Invalid input is rejected with **422 Unprocessable Entity**.
 ## Filtering
 
 `GET /tasks?status=<todo|in_progress|done>` returns only tasks with that status. Any other value is rejected with 422.
+## Pre-commit hook
+
+Run once :
+```powershell
+pre-commit install
+```
