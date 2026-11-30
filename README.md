@@ -91,3 +91,10 @@ Invalid input is rejected with **422 Unprocessable Entity**.
 | `status` | One of `todo`, `in_progress`, `done`; default `todo`; never null | 422 |
 | Unknown fields (`id`, `owner`, …) | Rejected | 422 |
 | `task_id` (path) | Positive integer | 422 if not, 404 if unknown |
+
+## Pre-commit hook
+
+Run once :
+```powershell
+pre-commit install
+```
