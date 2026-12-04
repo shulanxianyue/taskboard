@@ -38,11 +38,11 @@ flowchart LR
 ## 2. Threats
 | ID | Element | STRIDE | Threat | L | I | Risk | Response |
 |----|---------|--------|--------|---|---|------|----------|
-| T1 | F1 Client → API | S | Anyone on the Internet can call every endpoint: there is no authentication | 3 | 3 | 9 | Mitigate: API key (Step 4) |
-| T2 | TaskBoard API | E | Any caller can delete another user's task: there is no ownership check | 3 | 3 | 9 | Mitigate: ownership check |
-| T3 | F1 Client → API | D | An attacker floods `POST /tasks` until the in-memory store fills the memory and the service stops | 3 | 3 | 9 | Mitigate: rate limit |
-| T4 | F4 Developer → Git repository | I | A developer commits a real `.env`; the public repository exposes the secret to everyone | 2 | 3 | 6 | Mitigate: `.gitignore` + secret scanning; if leaked, revoke and rotate the secret |
-| T5 | Logs | R | A caller deletes a task and nothing is logged, so nobody can prove who did it | 3 | 2 | 6 | Mitigate: audit log |
+| T1 | F1 Client → API | S | Anyone on the Internet can call every endpoint: there is no authentication | 3 | 3 | 9 | Mitigate: [SR-1](security-requirements.md#sr-1--every-tasks-request-is-authenticated) API key (Step 4) |
+| T2 | TaskBoard API | E | Any caller can delete another user's task: there is no ownership check | 3 | 3 | 9 | Mitigate: [SR-2](security-requirements.md#sr-2--callers-can-only-modify-their-own-tasks) ownership check |
+| T3 | F1 Client → API | D | An attacker floods `POST /tasks` until the in-memory store fills the memory and the service stops | 3 | 3 | 9 | Mitigate: [SR-3](security-requirements.md#sr-3--task-creation-is-rate-limited) rate limit |
+| T4 | F4 Developer → Git repository | I | A developer commits a real `.env`; the public repository exposes the secret to everyone | 2 | 3 | 6 | Mitigate: [SR-4](security-requirements.md#sr-4--real-secrets-are-never-committed) `.gitignore` + secret scanning; if leaked, revoke and rotate the secret |
+| T5 | Logs | R | A caller deletes a task and nothing is logged, so nobody can prove who did it | 3 | 2 | 6 | Mitigate: [SR-5](security-requirements.md#sr-5--task-deletion-is-audited) audit log |
 | T6 | CI runner | T | A compromised third-party action runs malicious code in the pipeline | 1 | 3 | 3 | Mitigate: actions pinned by SHA |
 | T7 | Git repository | T | A collaborator pushes unreviewed code directly to `main` | 1 | 3 | 3 | Mitigate: ruleset on `main` |
 | T8 | CI runner | E | A malicious dependency uses the `GITHUB_TOKEN` to push code to the repository | 1 | 3 | 3 | Mitigate: `permissions: contents: read` |
