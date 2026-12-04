@@ -23,7 +23,7 @@ flowchart LR
   api -->|F3 log lines| logs
   developer -->|F4 code| repo
   repo -->|F5 workflow| ci
-  ci -.->|F6 deployment (not currently configured)| api
+  ci -.->|F6 deployment, not configured| api
 ```
 
 | Flow | From → To | What moves | Crosses a boundary? |
