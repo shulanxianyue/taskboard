@@ -41,7 +41,7 @@ flowchart LR
 | T1 | F1 Client → API | S | Anyone on the Internet can call every endpoint: there is no authentication | 3 | 3 | 9 | Mitigate: API key (Step 4) |
 | T2 | TaskBoard API | E | Any caller can delete another user's task: there is no ownership check | 3 | 3 | 9 | Mitigate: ownership check |
 | T3 | F1 Client → API | D | An attacker floods `POST /tasks` until the in-memory store fills the memory and the service stops | 3 | 3 | 9 | Mitigate: rate limit |
-| T4 | F4 Developer → Git repository | I | A developer commits a real `.env`; the public repository exposes the secret to everyone | 2 | 3 | 6 | Mitigate: `.gitignore` + secret scanning |
+| T4 | F4 Developer → Git repository | I | A developer commits a real `.env`; the public repository exposes the secret to everyone | 2 | 3 | 6 | Mitigate: `.gitignore` + secret scanning; if leaked, revoke and rotate the secret |
 | T5 | Logs | R | A caller deletes a task and nothing is logged, so nobody can prove who did it | 3 | 2 | 6 | Mitigate: audit log |
 | T6 | CI runner | T | A compromised third-party action runs malicious code in the pipeline | 1 | 3 | 3 | Mitigate: actions pinned by SHA |
 | T7 | Git repository | T | A collaborator pushes unreviewed code directly to `main` | 1 | 3 | 3 | Mitigate: ruleset on `main` |
