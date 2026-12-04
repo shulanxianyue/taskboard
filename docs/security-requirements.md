@@ -28,7 +28,7 @@
 
 - Threat: T4 (information disclosure, risk 6)
 - Requirement: A real `.env` file, private key, API key, password, or token must not appear in the Git working tree or repository history. `.env` must be included in `.gitignore`, and secret-scanning must reject pull requests that add a real secret. A leaked secret must be documented as revoked and rotated before it is used again.
-- ASVS 5.0: V14 Data Protection
+- ASVS 5.0: V13 Configuration
 - Verified by: manual review
 - Abuse story: As a malicious developer, I commit a file containing a live API key so that I can expose it publicly. Expected result: secret scanning rejects the commit or pull request, and no live secret remains in repository history.
 
