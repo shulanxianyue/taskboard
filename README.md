@@ -103,3 +103,7 @@ Run once :
 ```powershell
 pre-commit install
 ```
+
+## Authentication
+
+Every request to `/tasks` must carry the header `X-API-Key: <key>`. The server reads the expected key from the environment variable `TASKBOARD_API_KEY`; if it is not set, every `/tasks` request is refused with 503. `GET /health` stays public.
