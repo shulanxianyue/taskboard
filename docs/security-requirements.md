@@ -5,7 +5,7 @@
 - Threat: T1 (spoofing, risk 9)
 - Requirement: Every request to `/tasks` or `/tasks/{task_id}` must carry a valid API key in the `X-API-Key` header. Missing or invalid keys return status 401 and no task data. If the server has no configured API key, every `/tasks` request returns 503.
 - ASVS 5.0: V6 Authentication
-- Verified by: not yet (planned for session 4)
+- Verified by: `tests/test_auth.py`
 - Abuse story: As an anonymous attacker, I send `GET /tasks` without an API key so that I can read every task. Expected result: 401 and no task data.
 
 ## SR-2 · Callers can only modify their own tasks
