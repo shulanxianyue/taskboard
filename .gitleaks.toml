@@ -1,0 +1,13 @@
+# Gitleaks configuration: default rules + TaskBoard's own token format.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "taskboard-admin-token"
+description = "TaskBoard admin token (tb_admin_ prefix)"
+regex = '''tb_admin_[A-Za-z0-9]{20,}'''
+keywords = ["tb_admin_"]
+
+[[allowlists]]
+description = "Local virtual environment and tool caches: not part of the repository"
+paths = ['''\.venv''', '''\.pytest_cache''', '''\.ruff_cache''']
