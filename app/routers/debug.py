@@ -1,0 +1,13 @@
+"""Debug helpers for the support team."""
+
+import hashlib
+
+from fastapi import APIRouter
+
+router = APIRouter(prefix="/debug", tags=["debug"])
+
+
+@router.get("/etag")
+def etag(text: str) -> dict:
+    """Cache key for a text, used by the front end (not a security use of MD5)."""
+    return {"etag": hashlib.md5(text.encode(), usedforsecurity=False).hexdigest()}
